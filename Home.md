@@ -443,7 +443,7 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
 ***
 ### Settings for power spectrogram calculations
 
-**The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_tfs**
+**The settings in this and the following sections are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS and/or Rpeak_evoked_LFP, i.e., ECG related neural analysis. **
 
 Following settings are used for `ft_freqanalysis` in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
 ***
