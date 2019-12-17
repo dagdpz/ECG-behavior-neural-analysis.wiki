@@ -373,10 +373,10 @@ Examples (use any one):
 
       % Muliple and nested comparison
       % Compute difference of TFS between pre- and post-injection, choice and instructed trials
-      lfp_tfa_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
-      lfp_tfa_cfg.diff_condition(2) = {{'choice', {0, 1}}};
+      ecg_bna_cfg.diff_condition(1) = {{'perturbation', {0, 1}}};
+      ecg_bna_cfg.diff_condition(2) = {{'choice', {0, 1}}};
       % nested difference of Instructed(Post - Pre) - Choice(Post - Pre) 
-      lfp_tfa_cfg.diff_condition(3) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};
+      ecg_bna_cfg.diff_condition(3) = {{'perturbation', {0, 1}, 'choice', {0, 1}}};
 
 ***
 
@@ -443,7 +443,7 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
 ***
 ### Settings for power spectrogram calculations
 
-**The settings in this and the following sections are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS and/or Rpeak_evoked_LFP, i.e., ECG related neural analysis. **
+**The settings in this and the following sections are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS and/or Rpeak_evoked_LFP, i.e., ECG related neural analysis.**
 
 Following settings are used for `ft_freqanalysis` in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
 ***
@@ -522,8 +522,7 @@ Taper can be 'dpss', 'hanning' or many others
         end
 ***
 ### Settings for detection of noisy trials
-
-**The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_tfs and/or Rpeak_evoked_LFP**
+***
 
 **1. Noise detection based on LFP raw amplitude thresholding**
 
