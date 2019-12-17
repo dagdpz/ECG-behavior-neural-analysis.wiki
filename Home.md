@@ -252,7 +252,7 @@ Example:
 
 ### Settings for grand averaging
 
-**The settings in this section is required only when doing ECG related neural analysis**
+**The settings in this section is required only when doing ECG related neural analysis. i.e., ecg_bna_cfg.analyses contains Rpeak_evoked_LFP and/or Rpeak_evoked_TFS**
 
 ***
 
@@ -467,6 +467,49 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
         ecg_bna_cfg.trialinfo.ref_tend = 0.5; %trial end time = onset time of ecg_bna_cfg.trialinfo.end_state + 0.5;
         ecg_bna_cfg.trialinfo.ref_tend = -0.5; %trial end time = onset time of ecg_bna_cfg.trialinfo.end_state - 0.5
 ***
+
+### Settings for statistical test for significance of difference between TFR average across sites
+
+**The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS**
+
+***
+
+**`ecg_bna_cfg.fd_rate`** - Desired false discovery rate for multiple comparison correction for statistical significance tests. See https://de.mathworks.com/matlabcentral/fileexchange/27418-fdr_bh?focused=5807896&tab=function for details
+
+  Example: 
+
+        ecg_bna_cfg.fd_rate = 0.005; %set false discovery rate to 0.5%
+***
+
+**`ecg_bna_cfg.fdr_method`** - FDR procedure to be used. This can be 'pdep' or 'dep'
+  
+* 'pdep' - executes the original Bejnamini & Hochberg
+             FDR procedure is used, which is guaranteed to be accurate if
+             the individual tests are independent or positively dependent
+* 'dep'  - the FDR procedure
+             described in Benjamini & Yekutieli (2001) that is guaranteed
+             to be accurate for any test dependency structure
+
+Example: 
+
+        ecg_bna_cfg.fdr_method = 'pdep';
+***
+**`ecg_bna_cfg.plot_significant`** - Flag to indicate whether only the significantly different time bins should be plotted. Set to true (1) to plot only the significant difference bins (non-significant bins will be shown as white), set to false (0) to plot all difference bins.
+
+Example:
+
+        ecg_bna_cfg.plot_significant = 1;  
+***
+
+**`ecg_bna_cfg.save_fig_format`** - Format(s) to save the resulting figures. This should be a cell array containing one or multiple formats in which figure should be saved. The valid formats are 'pdf', 'eps', 'svg', 'png', 'tif', 'jpg' and 'bmp' (if no format is given, figures will be saved in 'png' format). 
+
+Examples:
+
+        ecg_bna_cfg.save_fig_format = {'png'}; % save figure as png only
+        ecg_bna_cfg.save_fig_format = {'png', 'pdf'}; % save figure as png and pdf
+
+***
+
 ### Settings for power spectrogram calculations
 
 **The settings in this and the following sections are required only if 
@@ -694,42 +737,3 @@ Example:
 
 ***
 
-### Settings for statistical test for significance of difference between TFR average across sites
-
-***
-
-**`ecg_bna_cfg.fd_rate`** - Desired false discovery rate for multiple comparison correction for statistical significance tests. See https://de.mathworks.com/matlabcentral/fileexchange/27418-fdr_bh?focused=5807896&tab=function for details
-
-  Example: 
-
-        ecg_bna_cfg.fd_rate = 0.005; %set false discovery rate to 0.5%
-***
-
-**`ecg_bna_cfg.fdr_method`** - FDR procedure to be used. This can be 'pdep' or 'dep'
-  
-* 'pdep' - executes the original Bejnamini & Hochberg
-             FDR procedure is used, which is guaranteed to be accurate if
-             the individual tests are independent or positively dependent
-* 'dep'  - the FDR procedure
-             described in Benjamini & Yekutieli (2001) that is guaranteed
-             to be accurate for any test dependency structure
-
-Example: 
-
-        ecg_bna_cfg.fdr_method = 'pdep';
-***
-**`ecg_bna_cfg.plot_significant`** - Flag to indicate whether only the significantly different time bins should be plotted. Set to true (1) to plot only the significant difference bins (non-significant bins will be shown as white), set to false (0) to plot all difference bins.
-
-Example:
-
-        ecg_bna_cfg.plot_significant = 1;  
-***
-
-**`ecg_bna_cfg.save_fig_format`** - Format(s) to save the resulting figures. This should be a cell array containing one or multiple formats in which figure should be saved. The valid formats are 'pdf', 'eps', 'svg', 'png', 'tif', 'jpg' and 'bmp' (if no format is given, figures will be saved in 'png' format). 
-
-Examples:
-
-        ecg_bna_cfg.save_fig_format = {'png'}; % save figure as png only
-        ecg_bna_cfg.save_fig_format = {'png', 'pdf'}; % save figure as png and pdf
-
-***
