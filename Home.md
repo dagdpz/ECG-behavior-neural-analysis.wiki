@@ -280,6 +280,20 @@ Examples (use any one):
 
 ***
 
+** ecg_bna_cfg.compare.success ** - trials are to be included in the analysis based on success
+
+This field should be inf or a vector of integers specifying the success type to be included in analysis. 
+Entries should be same as one of the type specified in the 'success' field in the input LFP/ECG data
+
+Examples (use any one):
+
+         ecg_bna_cfg.compare.success = 0; % analyse only successful trials
+         ecg_bna_cfg.compare.success = 1; % analyse only unsuccessful trials
+         ecg_bna_cfg.compare.success = [0, 1]; % analyse successful and unsuccessful trials separately
+         ecg_bna_cfg.compare.success = inf; % ignore success (both successful and unsuccessful trials are combined)
+
+***
+
 **`ecg_bna_cfg.compare.choice_trials`** - which type of choice trials are to be included in the analysis
 
 Examples (use any one):
