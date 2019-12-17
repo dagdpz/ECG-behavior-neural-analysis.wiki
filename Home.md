@@ -7,7 +7,7 @@ This document walks through the procedure for running the ECG related behavior a
 
 1. Add LFP time frequency analysis pipeline to the path. 
 2. Create one or more settings file as a matlab script (.m file) as described below. 
-3. Run the **ecg_bna_analysis_main.m** by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
+3. Run the [ecg_bna_analysis.m](https://github.com/dagdpz/ECG-behavior-neural-analysis/blob/master/ecg_bna_analysis_main.m) by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
 
 Example: 
 
