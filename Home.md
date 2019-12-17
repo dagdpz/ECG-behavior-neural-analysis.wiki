@@ -49,8 +49,8 @@ The results of the analyses will be stored under a sub folder `[ecg_bna_cfg.resu
 
 Examples (use any one):
         
-        ecg_bna_cfg.process_LFP = false; %do not compute time frequency histograms, noise detection and baseline power calculation
-        ecg_bna_cfg.process_LFP = true; %compute time frequency histograms, noise detection and baseline power calculation
+        ecg_bna_cfg.process_LFP = false; %do not compute time frequency spectrograms, noise detection and baseline power calculation
+        ecg_bna_cfg.process_LFP = true; %compute time frequency spectrograms, noise detection and baseline power calculation
 
 ***
 
