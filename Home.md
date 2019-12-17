@@ -3,10 +3,19 @@ Welcome to the ECG-behavior-neural-analysis wiki!
 # ECG related behavior and neural analysis
 ***
 
-This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Two steps are required for running the LFP time frequency analysis:
+This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the LFP time frequency analysis:
 
-1. Create one or more settings file as a matlab script (.m file) as described below. 
-2. Run the **ecg_bna_analysis_main.m** by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
+1. Add LFP time frequency analysis pipeline to the path. 
+2. Create one or more settings file as a matlab script (.m file) as described below. 
+3. Run the **ecg_bna_analysis_main.m** by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
+
+Example: 
+
+    settings_filepaths = ...
+        {'C:\Users\snair\Documents\GitHub\ECG-behavior-neural-analysis\settings\Curius\ecg_bna_settings_Curius_inactivation.m', ...
+        'C:\Users\snair\Documents\GitHub\ECG-behavior-neural-analysis\settings\Curius\ecg_bna_settings_Curius_baseline1.m', ...
+        'C:\Users\snair\Documents\GitHub\ECG-behavior-neural-analysis\settings\Cornelius\ecg_bna_settings_Cornelius_inactivation_ecg_by_block.m', ...
+        'C:\Users\snair\Documents\GitHub\ECG-behavior-neural-analysis\settings\Cornelius\ecg_bna_settings_Cornelius_baseline_ecg_by_block.m'};
 
 ## Creating a settings file
 
