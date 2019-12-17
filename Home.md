@@ -5,9 +5,9 @@ Welcome to the ECG-behavior-neural-analysis wiki!
 
 This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the ECG-behavior-neural-analysis pipeline:
 
-1. Add LFP time frequency analysis pipeline to the path. Download the zip folder, unzip and save the files inside a folder, and the following command from MATLAB command window: 
+1. Add LFP time frequency analysis pipeline to the path. Download the [zip](https://github.com/dagdpz/LFP_timefrequency_analysis/archive/master.zip) file, unzip and save the files inside a folder, and the following command from MATLAB command window. For example, if the files are saved inside the folder 'C:/Sources/LFP time frequency analysis', then run
 
-        addpath('<folder_path>'); % absolute path to the folder containing files of LFP time frequency analysis pipeline. 
+        addpath('C:/Sources/LFP time frequency analysis'); 
 
 2. Create one or more settings file as a matlab script (.m file) as described below. 
 3. Run the [ecg_bna_analysis.m](https://github.com/dagdpz/ECG-behavior-neural-analysis/blob/master/ecg_bna_analysis_main.m) by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
