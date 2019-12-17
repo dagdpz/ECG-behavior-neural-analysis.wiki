@@ -250,6 +250,23 @@ Example:
 
 ***
 
+### Settings for grand averaging
+
+**The settings in this section is required only when doing ECG related neural analysis**
+
+***
+
+**`ecg_bna_cfg.compute_avg_across`** - how to average data across multiple sessions/sites. This field can take values 'sessions' and/or 'sites'. 
+
+* 'sessions' - average the session averages (a session average is the average of site averages within a session)
+* 'sites' - average across sites, regardless of which session they come from. 
+
+ Example usage: 
+ 
+       ecg_bna_cfg.compute_avg_across = {'sessions', 'sites'}; %compute both averages across session averages and across site averages
+
+***
+
 ### Settings for trial conditions
 
 Note: By condition, we mean a combination of choice/instruscted, pre/post-injection, type and effector, and hand-space
@@ -452,7 +469,9 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
 ***
 ### Settings for power spectrogram calculations
 
-**The settings in this and the following sections are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS and/or Rpeak_evoked_LFP, i.e., ECG related neural analysis.**
+**The settings in this and the following sections are required only if 
+1. ecg_bna_cfg.analyses contains Rpeak_evoked_TFS and/or Rpeak_evoked_LFP, i.e., ECG related neural analysis should be performed, and 
+2. the trial-wise LFP time frequency spectrograms need to be computed. i.e., ecg_bna_cfg.process_LFP = true**
 
 Following settings are used for `ft_freqanalysis` in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
 ***
@@ -672,21 +691,6 @@ Example:
 Example:
 
         ecg_bna_cfg.baseline_method = 'zscore';
-
-***
-
-### Settings for grand averaging
-
-***
-
-**`ecg_bna_cfg.compute_avg_across`** - how to average data across multiple sessions/sites. This field can take values 'sessions' and/or 'sites'. 
-
-* 'sessions' - average the session averages (a session average is the average of site averages within a session)
-* 'sites' - average across sites, regardless of which session they come from. 
-
- Example usage: 
- 
-       ecg_bna_cfg.compute_avg_across = {'sessions', 'sites'}; %compute both averages across session averages and across site averages
 
 ***
 
