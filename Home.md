@@ -155,7 +155,7 @@ Example:
 
 **`ecg_bna_cfg.random_seed`** - random seed for random number generator for reproducibility (for future use, ignore now)
 
-Example:
+ Example:
 
         ecg_bna_cfg.random_seed = rng; %random number generator used to set random seed
 
@@ -163,7 +163,7 @@ Example:
 
 **`ecg_bna_cfg.plottrials`** - whether to plot ECG data for individual trials. Set to true for plotting raw ECG, ECG b2bt and ECG Rpeaks for individual trials of all sessions being analysed, false otherwise. 
 
-Example:
+ Example:
 
         ecg_bna_cfg.plottrials = false;
 
@@ -189,6 +189,7 @@ Example:
 ** ecg_bna_cfg.random_permute_triggers ** - whether to perform a permutation test for evoked LFP and evoked ECG with randomly shuffled triggers. If true, the Rpeak onset times will be randomly shuffled and evoked LFP and evoked ECG will be computed relative to the shifted Rpeak onsets. This will be repeated `ecg_bna_cfg.n_shuffles` times and the average will be plotted. 
 
 Example: 
+
         ecg_bna_cfg.random_permute_triggers = false;
 
 ***
@@ -196,10 +197,11 @@ Example:
 ** ecg_bna_cfg.n_shuffles ** - number of times the Rpeak onsets should be shuffled for shifted evoked LFP and shifted evoked ECG computation. 
 
 Example: 
-    ecg_bna_cfg.n_shuffles = [];
-    if ecg_bna_cfg.random_permute_triggers
-        ecg_bna_cfg.n_shuffles = 100;
-    end
+
+        ecg_bna_cfg.n_shuffles = [];
+        if ecg_bna_cfg.random_permute_triggers
+            ecg_bna_cfg.n_shuffles = 100;
+        end
 
 ***
 
@@ -236,17 +238,6 @@ Example:
         ecg_bna_cfg.analyse_Rpeak_states = {lfp_tfa_states.REA_INI,   'Reach ini', [-0.25 0.25], 'afterRpeak'; ...
                                     lfp_tfa_states.REWARD,    'Reward', [-0.25 0.25], 'afterRpeak'; ...
                                     lfp_tfa_states.ITI,       'ITI', [-0.25 0.25], 'afterRpeak'};
-
-***
-
-**`ecg_bna_cfg.error_measure `** - the error measure to be plotted for evoked LFP response. This can be 'stddev', 'stderr' or 'bootci'
-* 'stddev' - plots one standard deviation around the mean
-* 'stderr' - plots one standard error around the mean
-* 'bootci' - plots 95% confidence interval around the mean by bootstrapping, see bootci function in MATLAB
-
-Example: 
-
-        ecg_bna_cfg.error_measure = 'bootci';
 
 ***
 
@@ -452,6 +443,8 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
 ***
 ### Settings for power spectrogram calculations
 
+**The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_tfs**
+
 Following settings are used for `ft_freqanalysis` in FieldTrip toolbox, see [ft_freqanalysis](http://www.fieldtriptoolbox.org/reference/ft_freqanalysis/) for more details
 ***
 **`ecg_bna_cfg.tfr.method`** - method for calculating the LFP power spectra
@@ -528,29 +521,23 @@ Taper can be 'dpss', 'hanning' or many others
             ecg_bna_cfg.tfr.tapsmofrq  = 5./cfg.foi; % 5 cycles per window. window length decreases with frequency
         end
 ***
-### Settings for LFP-LFP phase synchronization measure
-***
-**`ecg_bna_cfg.sync.measure`** - measure of LFP-LFP phase synchronization. Can be only 'ppc' currently. This entry will be used as `cfg.method` for performing `ft_connectivityanalysis`. See [ft_connectivityanalysis](http://www.fieldtriptoolbox.org/reference/ft_connectivityanalysis/) for more details. 
-
-  Example: 
-
-        ecg_bna_cfg.sync.measure = 'ppc'; %calculates pairwise phase consistency. 
-***
 ### Settings for detection of noisy trials
-***
-**Noise detection based on LFP raw amplitude thresholding**
+
+**The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_tfs and/or Rpeak_evoked_LFP**
+
+**1. Noise detection based on LFP raw amplitude thresholding**
 
 A trial is rejected if N consecutive LFP sample amplitudes are beyond a specified threshold. Threshold is defined as and K standard deviations from mean LFP amplitude across a whole session, i.e., T_amp = mean(LFP) + K.std(LFP), where N and K are specified in the settings as ecg_bna_cfg.noise.amp_N and ecg_bna_cfg.noise.amp_thr respectively. 
 
-**Noise detection based on LFP trial standard deviation thresholding**
+**2. Noise detection based on LFP trial standard deviation thresholding**
 
 A trial is rejected if the LFP amplitude standard deviation for that trial is greater than or equal to K times the LFP standard deviation for the whole session, where K is specified in the settings as ecg_bna_cfg.noise.std_thr. 
 
-**Noise detection based on LFP differential amplitude thresholding**
+**3. Noise detection based on LFP differential amplitude thresholding**
 
 A trial is rejected if N consecutive samples of LFP differential amplitude are beyond a specified threshold. Threshold is defined by the mean and standard deviation of LFP differential amplitude across a whole session as T_diff = mean(diff_LFP) + K.std(diff_LFP), where N and K are specified in settings as ecg_bna_cfg.noise.diff_N and ecg_bna_cfg.noise.diff_thr respectively. 
 
-**Noise detection based on LFP spectral power thresholding**
+**4. Noise detection based on LFP spectral power thresholding**
 
 A trial is rejected if in the LFP time frequency spectrogram,  at least half of the frequency bins have spectral power greater than a threshold for any time bin of that trial. The threshold is defined by the mean and standard deviation of LFP spctral power across different frequency bins for the whole session. i.e., T_pow(f) = mean(LFP_pow(f)) + K.std(LFP_pow(f)), where K is specified in the settings as ecg_bna_cfg.noise.pow_thr. 
 ***
