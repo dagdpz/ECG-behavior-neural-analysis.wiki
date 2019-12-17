@@ -3,7 +3,7 @@ Welcome to the ECG-behavior-neural-analysis wiki!
 # ECG related behavior and neural analysis
 ***
 
-This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the LFP time frequency analysis:
+This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the ECG-behavior-neural-analysis pipeline:
 
 1. Add LFP time frequency analysis pipeline to the path. 
 2. Create one or more settings file as a matlab script (.m file) as described below. 
