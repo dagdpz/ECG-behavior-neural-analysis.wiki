@@ -151,15 +151,11 @@ Example:
 
 ***
 
-### Settings relevant for analysis
-
-***
-
 **`ecg_bna_cfg.analyses`** - what kind of analyses should be performed on LFP data
 This field should be a cell array of strings. Currently supported analyses are 
 
 * Rpeak_evoked_ECG       - Averaged ECG waveform centered around Rpeak
-* Rpeak_evoked_onset     - Probability of onset of an event relative to Rpeak
+* Rpeak_evoked_onset     - Probability of onset of an event w.r.t Rpeak phase and absolute time from Rpeak
 * Event_trig_R2Rt        - Variability in ECG Rpeak-to-Rpeak interval relative to an event onset
 * Rpeak_evoked_LFP       - LFP evoked by an ECG Rpeak
 * Rpeak_evoked_TFS       - Averaged LFP time freq spectrogram in a window around the Rpeak occurence
@@ -168,6 +164,10 @@ Example:
 
        ecg_bna_cfg.analyses = {'Rpeak_evoked_ECG', 'Rpeak_evoked_onset', 'Event_trig_R2Rt', ...
            'Rpeak_evoked_LFP', 'Rpeak_evoked_TFS'};
+
+***
+
+### Settings common for neural and behavior analysis
 
 ***
 
@@ -216,7 +216,7 @@ Example:
 
   Example usage: 
 
-        ecg_bna_cfg.analyse_states = {'Rpeak', 'ECG Rpeak onset', -0.4, 0.4};
+        ecg_bna_cfg.analyse_states = {'ecg', 'ECG peak', -0.4, 0.4};
 
 ***
 
