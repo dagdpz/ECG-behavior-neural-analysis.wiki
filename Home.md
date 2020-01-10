@@ -70,27 +70,6 @@ The results of the analyses will be stored under a sub folder `[ecg_bna_cfg.resu
 
 ***
 
-**`ecg_bna_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'ecg_bna_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'ecg_bna_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  ecg_bna_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
-
-Examples (use any one):
-        
-        ecg_bna_cfg.process_LFP = false; %do not compute time frequency spectrograms, noise detection and baseline power calculation
-        ecg_bna_cfg.process_LFP = true; %compute time frequency spectrograms, noise detection and baseline power calculation
-
-***
-
-**`ecg_bna_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `ecg_bna_cfg.process_LFP = false`. 
-
-Example: 
-        
-        ecg_bna_cfg.proc_lfp_folder = [];
-        if ~ecg_bna_cfg.process_LFP
-            ecg_bna_cfg.proc_lfp_folder = ...
-                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Magnus_dPul\Processed LFP';
-        end
-
-***
-
 **`ecg_bna_cfg.info_filepath`** - absolute path to the sorted neurons excel file, from which information about sessions and individual sites can be obtained (for future use, ignore now)
 
 Example: 
@@ -167,23 +146,7 @@ Example:
 
 ***
 
-### Settings common for neural and behavior analysis
-
-***
-
-**`ecg_bna_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored. **This field is required only if ECG related neural analysis (Rpeak_evoked_LFP or Rpeak_evoked_TFS) is performed. **
-
-Example:
-  
-        ecg_bna_cfg.compare.targets = {'MIP_R', 'MIP_L'}; 
-
-***
-
-**`ecg_bna_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `ecg_bna_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `ecg_bna_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `ecg_bna_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling. For example, if right hemisphere is lesioned and `ecg_bna_cfg.ref_hemisphere = 'R'`, right hand and right space are ipsi-lesional and left hand and left space are contra-lesional. **This field is required only if ECG related neural analysis (Rpeak_evoked_LFP or Rpeak_evoked_TFS) is performed. **
-
-Example:
-
-        ecg_bna_cfg.ref_hemisphere = 'R'; 
+## Settings common for neural and behavior analysis
 
 ***
 
@@ -236,59 +199,6 @@ Example:
         if ecg_bna_cfg.random_permute_triggers
             ecg_bna_cfg.n_shuffles = 100;
         end
-
-***
-
-** ecg_bna_cfg.event_triggers - define the time windows relative to an event onset to analyse variation of R2Rt triggered by an event onset. This must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one time window (around an event onset) and contain following elements
-* Identifier of state to which the epoch is referred, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
-* Name of the window - string (used for labeling purposes in plots) eg: 'FHol'
-* Start time offset - offset in seconds from reference state onset for the window start. i.e., Window start time = Reference state onset time + Start time offset
-* End time offset - offset in seconds from ref. state onset for window end. i.e., Window end time = Ref. state onset time + end time offset
-
-Example: 
-
-        ecg_bna_cfg.event_triggers = {lfp_tfa_states.REA_INI,   'Reach ini',    -0.5,   0.5;...
-                                      lfp_tfa_states.REWARD,    'Rwd',      -0.5,   0.5; ...
-                                      lfp_tfa_states.ITI,       'ITI',      -0.5,   0.5};
-
-***
-
-** ecg_bna_cfg.normalize_R2Rt ** - Whether or not to normalize the R2R interval for plotting. Set to true for normalizing, otherwise set to false. If set to true, the R2R interval for each trial is normalized by the mean R2R interval for that trial period, see ecg_bna_cfg.trialinfo for the definition of trial period
-
-Example: 
-
-        ecg_bna_cfg.normalize_R2Rt = true;
-
-***
-
-** ecg_bna_cfg.analyse_Rpeak_states ** - define the time windows relative to the Rpeak onset to compute the probability of an event onset. This must be a Nx4 cell array, N = number of windows to analyse. Each row contains the following elements: 
-* Identifier of state (event) whose onset probability is to be computed, see lfp_tfa_global_states, Example:  lfp_tfa_states.REA_INI
-* Name of the state (event) - string indicating the name of the event (used for labeling purposes in plots) eg: 'Reach ini'
-* Window period - a 1x2 vector representing the start and end time of the window relative to the Rpeak onset during which the event onset probability should be computed. 
-* ECG phase - a string indicating the start of an ECG phase. Currently can only be 'afterRpeak' which means ECG phase is considered as the time between an Rpeak preceding the event onset and the next Rpeak. 
-
-Example: 
-
-        ecg_bna_cfg.analyse_Rpeak_states = {lfp_tfa_states.REA_INI,   'Reach ini', [-0.25 0.25], 'afterRpeak'; ...
-                                    lfp_tfa_states.REWARD,    'Reward', [-0.25 0.25], 'afterRpeak'; ...
-                                    lfp_tfa_states.ITI,       'ITI', [-0.25 0.25], 'afterRpeak'};
-
-***
-
-### Settings for grand averaging
-
-**The settings in this section is required only when doing ECG related neural analysis. i.e., ecg_bna_cfg.analyses contains Rpeak_evoked_LFP and/or Rpeak_evoked_TFS**
-
-***
-
-**`ecg_bna_cfg.compute_avg_across`** - how to average data across multiple sessions/sites. This field can take values 'sessions' and/or 'sites'. 
-
-* 'sessions' - average the session averages (a session average is the average of site averages within a session)
-* 'sites' - average across sites, regardless of which session they come from. 
-
- Example usage: 
- 
-       ecg_bna_cfg.compute_avg_across = {'sessions', 'sites'}; %compute both averages across session averages and across site averages
 
 ***
 
@@ -493,6 +403,114 @@ Example: if `ecg_bna_cfg.diff_condition(1) = {{'type_eff', {[4 6], [1 0]}}};`, t
         ecg_bna_cfg.trialinfo.ref_tend = -0.5; %trial end time = onset time of ecg_bna_cfg.trialinfo.end_state - 0.5
 ***
 
+**`ecg_bna_cfg.save_fig_format`** - Format(s) to save the resulting figures. This should be a cell array containing one or multiple formats in which figure should be saved. The valid formats are 'pdf', 'eps', 'svg', 'png', 'tif', 'jpg' and 'bmp' (if no format is given, figures will be saved in 'png' format). 
+
+Examples:
+
+        ecg_bna_cfg.save_fig_format = {'png'}; % save figure as png only
+        ecg_bna_cfg.save_fig_format = {'png', 'pdf'}; % save figure as png and pdf
+
+***
+
+## Settings relevant only for behavior analysis
+
+***
+
+** ecg_bna_cfg.event_triggers - define the time windows relative to an event onset to analyse variation of R2Rt triggered by an event onset. This must be a Nx4 cell array, N = number of windows to analyse. Each row corresponds to one time window (around an event onset) and contain following elements
+* Identifier of state to which the epoch is referred, see lfp_tfa_global_states, Example:  lfp_tfa_states.CUE_ON
+* Name of the window - string (used for labeling purposes in plots) eg: 'FHol'
+* Start time offset - offset in seconds from reference state onset for the window start. i.e., Window start time = Reference state onset time + Start time offset
+* End time offset - offset in seconds from ref. state onset for window end. i.e., Window end time = Ref. state onset time + end time offset
+
+Example: 
+
+        ecg_bna_cfg.event_triggers = {lfp_tfa_states.REA_INI,   'Reach ini',    -0.5,   0.5;...
+                                      lfp_tfa_states.REWARD,    'Rwd',      -0.5,   0.5; ...
+                                      lfp_tfa_states.ITI,       'ITI',      -0.5,   0.5};
+
+***
+
+** ecg_bna_cfg.normalize_R2Rt ** - Whether or not to normalize the R2R interval for plotting. Set to true for normalizing, otherwise set to false. If set to true, the R2R interval for each trial is normalized by the mean R2R interval for that trial period, see ecg_bna_cfg.trialinfo for the definition of trial period
+
+Example: 
+
+        ecg_bna_cfg.normalize_R2Rt = true;
+
+***
+
+** ecg_bna_cfg.analyse_Rpeak_states ** - define the time windows relative to the Rpeak onset to compute the probability of an event onset. This must be a Nx4 cell array, N = number of windows to analyse. Each row contains the following elements: 
+* Identifier of state (event) whose onset probability is to be computed, see lfp_tfa_global_states, Example:  lfp_tfa_states.REA_INI
+* Name of the state (event) - string indicating the name of the event (used for labeling purposes in plots) eg: 'Reach ini'
+* Window period - a 1x2 vector representing the start and end time of the window relative to the Rpeak onset during which the event onset probability should be computed. 
+* ECG phase - a string indicating the start of an ECG phase. Currently can only be 'afterRpeak' which means ECG phase is considered as the time between an Rpeak preceding the event onset and the next Rpeak. 
+
+Example: 
+
+        ecg_bna_cfg.analyse_Rpeak_states = {lfp_tfa_states.REA_INI,   'Reach ini', [-0.25 0.25], 'afterRpeak'; ...
+                                    lfp_tfa_states.REWARD,    'Reward', [-0.25 0.25], 'afterRpeak'; ...
+                                    lfp_tfa_states.ITI,       'ITI', [-0.25 0.25], 'afterRpeak'};
+
+***
+
+
+## Settings relevant only for neural analysis
+
+***
+
+**`ecg_bna_cfg.process_LFP`** - whether to calculate the LFP time frequency spectrograms and noise trial detection. If the time frequency spectrograms for the given sessions were already calculated, it can be reused by setting 'ecg_bna_cfg.proc_lfp_folder' as the folder where the results are stored. In this case, set this variable to false. If this variable is set to false, but the LFP time frequency spectrograms are not available in the specified folder in 'ecg_bna_cfg.proc_lfp_folder', the time frequency spectrograms will be calculated and stored in  ecg_bna_cfg.results_folder.  If the time frequency spectrograms should be computed newly, set this variable to true. 
+
+Examples (use any one):
+        
+        ecg_bna_cfg.process_LFP = false; %do not compute time frequency spectrograms, noise detection and baseline power calculation
+        ecg_bna_cfg.process_LFP = true; %compute time frequency spectrograms, noise detection and baseline power calculation
+
+***
+
+**`ecg_bna_cfg.proc_lfp_folder`** - folder where the results of LFP time frequency spectrograms are stored. This need to be filled in if `ecg_bna_cfg.process_LFP = false`. 
+
+Example: 
+        
+        ecg_bna_cfg.proc_lfp_folder = [];
+        if ~ecg_bna_cfg.process_LFP
+            ecg_bna_cfg.proc_lfp_folder = ...
+                'Y:\Personal\Sarath\Results\LFP_TFA_Results\Magnus_dPul\Processed LFP';
+        end
+
+***
+
+**`ecg_bna_cfg.compare.targets`** - targets to be included in the analysis. This field should be a cell array of strings which indicate the target names. The target names should be same as the target field in the LFP data structure. Those targets which are not in the analysed sessions will be ignored. **This field is required only if ECG related neural analysis (Rpeak_evoked_LFP or Rpeak_evoked_TFS) is performed. **
+
+Example:
+  
+        ecg_bna_cfg.compare.targets = {'MIP_R', 'MIP_L'}; 
+
+***
+
+**`ecg_bna_cfg.ref_hemisphere`** - reference hemisphere for hand-space labelling. This field can take values 'R' (for right hemisphere) or 'L' (for left hemisphere). `ecg_bna_cfg.ref_hemisphere` is used for labeling contra- and ipsi- hand and space. Set `ecg_bna_cfg.ref_hemisphere` to lesioned hemisphere for ipsilesional and contralesional labeling. Set `ecg_bna_cfg.ref_hemisphere` to recorded hemisphere for ipsi lateral and contra lateral labeling. For example, if right hemisphere is lesioned and `ecg_bna_cfg.ref_hemisphere = 'R'`, right hand and right space are ipsi-lesional and left hand and left space are contra-lesional. **This field is required only if ECG related neural analysis (Rpeak_evoked_LFP or Rpeak_evoked_TFS) is performed. **
+
+Example:
+
+        ecg_bna_cfg.ref_hemisphere = 'R'; 
+
+***
+
+### Settings for grand averaging
+
+**The settings in this section is required only when doing ECG related neural analysis. i.e., ecg_bna_cfg.analyses contains Rpeak_evoked_LFP and/or Rpeak_evoked_TFS**
+
+***
+
+**`ecg_bna_cfg.compute_avg_across`** - how to average data across multiple sessions/sites. This field can take values 'sessions' and/or 'sites'. 
+
+* 'sessions' - average the session averages (a session average is the average of site averages within a session)
+* 'sites' - average across sites, regardless of which session they come from. 
+
+ Example usage: 
+ 
+       ecg_bna_cfg.compute_avg_across = {'sessions', 'sites'}; %compute both averages across session averages and across site averages
+
+***
+
 ### Settings for statistical test for significance of difference between TFR average across sites
 
 **The settings in this section are required only if ecg_bna_cfg.analyses contains Rpeak_evoked_TFS**
@@ -524,15 +542,6 @@ Example:
 Example:
 
         ecg_bna_cfg.plot_significant = 1;  
-***
-
-**`ecg_bna_cfg.save_fig_format`** - Format(s) to save the resulting figures. This should be a cell array containing one or multiple formats in which figure should be saved. The valid formats are 'pdf', 'eps', 'svg', 'png', 'tif', 'jpg' and 'bmp' (if no format is given, figures will be saved in 'png' format). 
-
-Examples:
-
-        ecg_bna_cfg.save_fig_format = {'png'}; % save figure as png only
-        ecg_bna_cfg.save_fig_format = {'png', 'pdf'}; % save figure as png and pdf
-
 ***
 
 ### Settings for power spectrogram calculations
@@ -761,4 +770,3 @@ Example:
         ecg_bna_cfg.baseline_method = 'zscore';
 
 ***
-
