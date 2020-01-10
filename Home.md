@@ -3,12 +3,34 @@ Welcome to the ECG-behavior-neural-analysis wiki!
 # ECG related behavior and neural analysis
 ***
 
-This document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the ECG-behavior-neural-analysis pipeline:
+Software Requirements:
 
-1. Add LFP time frequency analysis pipeline to the path. Download the [zip](https://github.com/dagdpz/LFP_timefrequency_analysis/archive/master.zip) file, unzip and save the files inside a folder, and the following command from MATLAB command window. For example, if the files are saved inside the folder 'C:/Sources/LFP time frequency analysis', then run
+* MATLAB - 2014b or later
+* If you are planning to do ECG related neural analysis, following packages are required
+    * Download [Fieldtrip toolbox](http://www.fieldtriptoolbox.org/) and add it to path. Please be aware that you should not add FieldTrip with all subdirectories to your path. Therefore, do 
 
-        addpath('C:/Sources/LFP time frequency analysis'); 
+            addpath(<path_to_fieldtrip>)
 
+            ft_defaults
+ 
+            [ftver, ftpath] = ft_version;
+            rmpath(fullfile(ftpath, 'external', 'signal'))
+            rmpath(fullfile(ftpath, 'external', 'stats'))
+            rmpath(fullfile(ftpath, 'external', 'images'))
+
+      `<path_to_fieldtrip>` is the absolute path to the folder to which Fieldtrip toolbox was downloaded
+
+    * Download LFP analysis pipeline from [here](https://github.com/dagdpz/LFP_timefrequency_analysis), and add it to the path using 
+
+            addpath(<path_to_lfp-analysis-pipeline>)
+
+      `<path_to_lfp-analysis-pipeline>` is the absolute path to the folder to which LFP analysis pipeline was downloaded
+
+    * Alternatively, you can download Fieldtrip toolbox and lfp analysis pipeline and add the above lines of code to your MATLAB startup file
+
+Rest of this document walks through the procedure for running the ECG related behavior and neural analysis pipeline. Three steps are required for running the ECG-behavior-neural-analysis pipeline:
+
+1. Make sure the software requirements are met. 
 2. Create one or more settings file as a matlab script (.m file) as described below. 
 3. Run the [ecg_bna_analysis.m](https://github.com/dagdpz/ECG-behavior-neural-analysis/blob/master/ecg_bna_analysis_main.m) by setting the variable `settings_filepaths` as a cell of strings containing the absolute path to the created setting files. 
 
@@ -24,7 +46,7 @@ Example:
 
 This section explains the settings to be configured for running the ECG related behavior and neural analysis. All settings which can be configured are saved inside a structure called `ecg_bna_cfg` which is set by the function **ecg_bna_define_settings.m**. 
 
-### Settings for data folders
+### Settings for data folders and analysis
 
 ***
 
